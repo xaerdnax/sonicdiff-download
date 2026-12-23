@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F6F5F2">
+  <meta name="description" content="SonicDiff — spectral audio inspection for Windows, in English and Polish.">
+  <title>SonicDiff — Spectral Audio Inspector</title>
+  <style>
+	:root { color-scheme: light; --bg: #F6F5F2; --panel: #EFECE6; --line: #D4D2CC; --ink: #181A18; --muted: #5C605C; --mint: #A8DCAB; --forest: #519755; }
+	* { box-sizing: border-box; }
+	body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 28px; background: var(--bg); color: var(--ink); font: 16px/1.65 "Segoe UI", Arial, sans-serif; }
+	main { width: min(100%, 760px); padding: clamp(28px, 7vw, 58px); border: 1px solid var(--line); border-radius: 4px; background: var(--panel); }
+	.topline { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+	.brand { display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+	.brand svg { width: 42px; height: 34px; flex: none; }
+	.language { padding: 8px 12px; border: 1px solid var(--line); border-radius: 4px; background: transparent; color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
+	.language:hover { border-color: var(--forest); }
+	h1 { margin: 62px 0 12px; font-size: clamp(42px, 9vw, 72px); line-height: 1; letter-spacing: -.06em; }
+	h1 span { color: var(--forest); }
+	.description { max-width: 570px; color: var(--muted); font-size: 18px; }
+	.features { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
+	.features li { padding: 5px 10px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); font-size: 12px; }
+	.actions { display: flex; gap: 18px; align-items: center; margin-top: 34px; flex-wrap: wrap; }
+	.download { display: inline-flex; gap: 12px; align-items: center; padding: 13px 19px; border: 1px solid var(--forest); border-radius: 4px; background: var(--mint); color: var(--ink); text-decoration: none; font-weight: 700; }
+	.download:hover { background: var(--forest); color: #fff; }
+	.meta { color: var(--muted); font: 12px Consolas, monospace; }
+	footer { margin-top: 68px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+	@media (max-width: 560px) { body { padding: 16px; } .topline { align-items: flex-start; } .brand { gap: 8px; letter-spacing: .07em; } h1 { margin-top: 46px; } }
+  </style>
+</head>
+<body>
+  <main>
+	<div class="topline">
+	  <div class="brand">
+		<svg viewBox="0 0 48 36" role="img" aria-label="SonicDiff waveform logo">
+		  <path d="M2 19h8l5-12 8 24 7-20 5 8h11" fill="none" stroke="#519755" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+		</svg>
+		<span data-en="Audio analysis / Windows" data-pl="Analiza audio / Windows">Audio analysis / Windows</span>
+	  </div>
+	  <button class="language" id="language-toggle" type="button" aria-label="Change language">Polski</button>
+	</div>
+	<h1>Sonic<span>Diff</span></h1>
+	<p class="description" data-en="A focused spectral inspector for checking audio bandwidth, reviewing spectrograms and spotting acoustically similar tracks." data-pl="Skupiony na analizie widma program do sprawdzania pasma audio, przeglądania spektrogramów i wykrywania podobnych akustycznie utworów.">A focused spectral inspector for checking audio bandwidth, reviewing spectrograms and spotting acoustically similar tracks.</p>
+	<ul class="features" aria-label="Features">
+	  <li data-en="Spectral bandwidth analysis" data-pl="Analiza pasma widma">Spectral bandwidth analysis</li>
+	  <li data-en="Time-frequency spectrograms" data-pl="Spektrogramy czasowo-częstotliwościowe">Time-frequency spectrograms</li>
+	  <li data-en="Acoustic duplicate detection" data-pl="Wykrywanie duplikatów akustycznych">Acoustic duplicate detection</li>
+	</ul>
+	<div class="actions">
+	  <a class="download" href="https://github.com/xaerdnax/sonicdiff-download/releases/latest/download/SonicDiff.exe">
+		<span data-en="Download for Windows" data-pl="Pobierz dla Windows">Download for Windows</span><span aria-hidden="true">↗</span>
+	  </a>
+	  <span class="meta" data-en="x64 · Windows 10/11" data-pl="x64 · Windows 10/11">x64 · Windows 10/11</span>
+	</div>
+	<footer>
+	  <span data-en="Created by Andrea Kuliberda." data-pl="Autor: Andrea Kuliberda.">Created by Andrea Kuliberda.</span>
+	  <span data-en=" Spectral estimates are heuristic and do not prove audio provenance." data-pl=" Szacunki widma są heurystyczne i nie dowodzą pochodzenia audio."> Spectral estimates are heuristic and do not prove audio provenance.</span>
+	</footer>
+  </main>
+  <script>
+	const languageToggle = document.getElementById("language-toggle");
+	let language = "en";
+
+	languageToggle.addEventListener("click", () => {
+	  language = language === "en" ? "pl" : "en";
+	  document.documentElement.lang = language;
+	  document.querySelectorAll("[data-en][data-pl]").forEach((element) => {
+		element.textContent = element.dataset[language];
+	  });
+	  languageToggle.textContent = language === "en" ? "Polski" : "English";
+	  languageToggle.setAttribute("aria-label", language === "en" ? "Change language to Polish" : "Zmień język na angielski");
+	});
+  </script>
+</body>
+</html>
